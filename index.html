@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Emoji Search</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Unicode Emoji Finder</p>
+          <h1>絵文字を、日本語でもUnicodeでも探す</h1>
+        </div>
+        <div class="status" id="dataStatus">データを読み込み中</div>
+      </header>
+
+      <section class="search-band" aria-label="絵文字検索">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="searchInput"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="例: U+1F647 / 人 / お願い / 猿 / サル / monkey"
+            aria-label="絵文字を検索"
+          />
+          <button id="clearButton" class="icon-button" type="button" title="検索を消去" aria-label="検索を消去">×</button>
+        </div>
+        <div class="quick-terms" aria-label="検索例">
+          <button type="button" data-query="お願い">お願い</button>
+          <button type="button" data-query="人">人</button>
+          <button type="button" data-query="猿">猿</button>
+          <button type="button" data-query="サル">サル</button>
+          <button type="button" data-query="U+1F648">U+1F648</button>
+        </div>
+      </section>
+
+      <section class="content">
+        <aside class="filters" aria-label="絞り込み">
+          <div class="filter-block">
+            <h2>カテゴリ</h2>
+            <div id="groupFilters" class="filter-list"></div>
+          </div>
+        </aside>
+
+        <section class="results-shell" aria-live="polite">
+          <div class="results-bar">
+            <div>
+              <strong id="resultCount">0件</strong>
+              <span id="queryHint">検索語を入力してください</span>
+            </div>
+            <label class="toggle">
+              <input id="qualifiedOnly" type="checkbox" checked />
+              <span>標準表示のみ</span>
+            </label>
+          </div>
+          <div id="results" class="results"></div>
+          <div id="emptyState" class="empty" hidden>
+            <div class="empty-emoji" aria-hidden="true">🔎</div>
+            <p>該当する絵文字が見つかりませんでした。</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="emoji-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
